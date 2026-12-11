@@ -76,3 +76,9 @@ scripts/video-pipeline/cookies.txt
 # user uploads & secrets never in git
 upload/
 .env
+
+# فایل‌های کلید/گزارش گوگل — هرگز کامیت نشوند
+scripts/google-creds.json
+scripts/ga4-config.json
+scripts/ga4-last-report.json
+scripts/gsc-creds.json
