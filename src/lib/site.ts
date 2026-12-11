@@ -29,6 +29,18 @@ export const siteConfig = {
   founded: "۱۴۰۵",
 };
 
+// ─── نویسندهٔ سایت (E-E-A-T برای گوگل و Discover) ───
+// همهٔ مقاله‌ها با نام این شخص منتشر می‌شوند؛ صفحهٔ /author معرفی کامل اوست.
+export const siteAuthor = {
+  name: "طیب علیزاده",
+  latinName: "Tayeb Alizadeh",
+  role: "بنیان‌گذار و سردبیر تک‌راه",
+  slug: "/author",
+  bioShort:
+    "بنیان‌گذار تک‌راه؛ هر مقاله را می‌نویسد یا بازبینی می‌کند و مسئول صحت محتوای سایت است.",
+  telegram: "https://t.me/takrahTop",
+};
+
 export type PageId = "about" | "contact" | "privacy" | "terms";
 
 /** ساخت آدرس‌های واقعی سایت (به‌جای مسیرهای هش‌دار قبلی) */

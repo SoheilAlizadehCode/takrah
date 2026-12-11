@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/blog/article-view";
 import { articles, getArticle } from "@/data";
 import { hasEnglishVersion } from "@/data/en";
-import { getCategory, hrefs, siteConfig } from "@/lib/site";
+import { getCategory, hrefs, siteAuthor, siteConfig } from "@/lib/site";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -78,7 +78,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     description: article.excerpt,
     image: `${siteConfig.url}${article.cover}`,
     inLanguage: "fa-IR",
-    author: { "@type": "Organization", name: `تحریریه ${siteConfig.name}`, url: siteConfig.url },
+    author: {
+      "@type": "Person",
+      name: siteAuthor.name,
+      url: `${siteConfig.url}${siteAuthor.slug}`,
+      sameAs: [siteAuthor.telegram],
+    },
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,

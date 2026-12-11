@@ -110,6 +110,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
+    // صفحهٔ نویسنده (E-E-A-T)
+    {
+      url: `${siteConfig.url}/author`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    },
     // صفحات ثابت
     ...staticPages.map((p) => ({
       url: `${siteConfig.url}${hrefs.page(p.id)}`,

@@ -62,6 +62,14 @@ export function Footer() {
                     دایرهٔ ابزارهای هوش مصنوعی
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    href="/author"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    دربارهٔ نویسنده
+                  </Link>
+                </li>
                 {staticPages.map((p) => (
                   <li key={p.id}>
                     <Link

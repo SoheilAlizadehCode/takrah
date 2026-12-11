@@ -3,7 +3,7 @@ import { TrackedLink } from "@/components/blog/tracked-link";
 import Link from "next/link";
 import { Clock, User, Lightbulb, ChevronLeft, Home, ListTree, Bot, Send, BookOpen } from "lucide-react";
 import type { Article } from "@/lib/blog-types";
-import { getCategory, hrefs, siteConfig } from "@/lib/site";
+import { getCategory, hrefs, siteAuthor, siteConfig } from "@/lib/site";
 import { getStudentBook } from "@/lib/student";
 import { getRelated } from "@/data";
 import { toFaDigits } from "@/lib/format";
@@ -13,6 +13,7 @@ import { ProductAffiliateBox } from "./product-affiliate-box";
 import { ChannelJoinBox } from "./channel-join-box";
 import { AFFILIATE_BOX_SLUGS } from "@/data/affiliates";
 import { PackageCtaBox } from "./package-cta-box";
+import { AuthorBox } from "./author-box";
 import { PACKAGE_CTA_SLUGS } from "@/data/package-cta";
 import { ArticleCard } from "./cards";
 import { ReadingProgress } from "./reading-progress";
@@ -217,10 +218,13 @@ export function ArticleView({ article }: { article: Article }) {
                 {article.title}
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground sm:text-sm">
-                <span className="flex items-center gap-1.5">
+                <Link
+                  href={siteAuthor.slug}
+                  className="flex items-center gap-1.5 transition-colors hover:text-primary"
+                >
                   <User className="h-4 w-4" aria-hidden="true" />
-                  تحریریه تک‌راه
-                </span>
+                  {siteAuthor.name}
+                </Link>
                 <span aria-hidden="true">·</span>
                 <span>{article.date}</span>
                 <span aria-hidden="true">·</span>
@@ -322,6 +326,9 @@ export function ArticleView({ article }: { article: Article }) {
                 </span>
               ))}
             </div>
+
+            {/* باکس نویسنده — سیگنال E-E-A-T */}
+            <AuthorBox />
 
             {/* دعوت به ربات و کانال تلگرام */}
             {siteConfig.telegramBot ? (
