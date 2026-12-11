@@ -18,6 +18,7 @@ import { articles16 } from "./articles-16";
 import { articles17 } from "./articles-17";
 import { articles18 } from "./articles-18";
 import { articles19 } from "./articles-19";
+import { articles20 } from "./articles-20";
 
 export const articles: Article[] = [
   ...articles1,
@@ -39,6 +40,7 @@ export const articles: Article[] = [
   ...articles17,
   ...articles18,
   ...articles19,
+  ...articles20,
 ];
 
 export const getArticle = (slug: string): Article | undefined =>
