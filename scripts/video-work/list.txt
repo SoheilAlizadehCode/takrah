@@ -1,0 +1,7 @@
+file '/home/z/my-project/scripts/video-work/part1.mp4'
+file '/home/z/my-project/scripts/video-work/part2.mp4'
+file '/home/z/my-project/scripts/video-work/part3.mp4'
+file '/home/z/my-project/scripts/video-work/part4.mp4'
+file '/home/z/my-project/scripts/video-work/part5.mp4'
+file '/home/z/my-project/scripts/video-work/part6.mp4'
+file '/home/z/my-project/scripts/video-work/part7.mp4'
