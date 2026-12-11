@@ -67,6 +67,17 @@ export const studentDownloads: DownloadFile[] = [
     group: "tool",
   },
   {
+    id: "ai-image-cheatsheet",
+    title: "چیت‌شیت ساخت عکس با هوش مصنوعی (قابل چاپ)",
+    description:
+      "هدیهٔ همراه مقاله و ویدیوی «۷ ابزار رایگان»: فرمول ۵ جزئی پرامپت، جدول ۷ ابزار بدون کارت بانکی، ۵ قالب پرامپت آمادهٔ فارسی، ترفند متن فارسی روی عکس و چالش ۷ روزه — چاپش کن، کنار کیبوردت بچسبون.",
+    file: "takrah-ai-image-cheatsheet.pdf",
+    downloadName: "takrah-ai-image-cheatsheet.pdf",
+    sizeLabel: "کمتر از ۱ مگابایت",
+    badge: "هدیه تک‌راه",
+    group: "tool",
+  },
+  {
     id: "lesson-ipv4-protocol-addressing",
     title: "درس‌نامه: پروتکل اینترنت و آدرس‌دهی IPv4",
     description:

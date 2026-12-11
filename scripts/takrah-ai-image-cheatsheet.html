@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>چیت‌شیت ساخت عکس با هوش مصنوعی — تک‌راه</title>
+<link rel="stylesheet" href="fonts/fontface.css">
+<style>
+  @page { size: 794px 1123px; margin: 0; }
+  :root {
+    --teal-dark: #0E4D5C;
+    --teal: #168076;
+    --teal-soft: #E8F4F2;
+    --cream: #FDF8F0;
+    --ink: #1C2A30;
+    --muted: #5C727B;
+    --border: #E0E8E6;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    width: 794px;
+    background: var(--cream);
+    font-family: "Vazirmatn", sans-serif;
+    color: var(--ink);
+  }
+  .page { width: 794px; height: 1122px; position: relative; background: var(--cream); break-after: page; }
+  .page:last-of-type { break-after: auto; }
+
+  @media screen {
+    html { height: auto; display: flex; justify-content: center; background: var(--cream); }
+    body {
+      transform-origin: top center;
+      scale: min(1, calc(100vw / 794));
+      margin: 0 auto;
+      box-shadow: 0 0 40px rgba(14, 77, 92, 0.18);
+    }
+  }
+
+  .inner { padding: 40px 46px 0 46px; }
+
+  /* ── هدر ── */
+  .hero {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+    border-radius: 22px;
+    padding: 30px 34px 26px 34px;
+    color: #fff;
+    position: relative;
+  }
+  .hero .badge-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .hero .pill {
+    background: rgba(255,255,255,0.16);
+    border-radius: 999px;
+    font-size: 11.5px;
+    padding: 4px 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .hero h1 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.35; }
+  .hero p { margin: 10px 0 0 0; font-size: 13.5px; line-height: 1.8; color: #D8ECE8; }
+  .hero .site {
+    position: absolute; left: 34px; bottom: 26px;
+    background: var(--cream); color: var(--teal-dark);
+    font-size: 12px; font-weight: 700;
+    border-radius: 8px; padding: 5px 14px;
+  }
+
+  /* ── سکشن ── */
+  .sec { margin-top: 20px; }
+  .sec-title { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .sec-title .num {
+    width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto;
+    background: var(--teal); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; font-weight: 700; color: var(--teal-dark); }
+  .sec-title .hint { font-size: 11.5px; color: var(--muted); margin-right: 4px; }
+
+  /* فرمول پرامپت */
+  .formula { display: flex; gap: 7px; }
+  .chip {
+    flex: 1; background: #fff; border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 10px 6px 9px 6px; text-align: center;
+  }
+  .chip b { display: block; font-size: 12.5px; color: var(--teal-dark); margin-bottom: 3px; }
+  .chip span { display: block; font-size: 10px; color: var(--muted); line-height: 1.5; }
+  .example {
+    margin-top: 10px; background: var(--teal-soft);
+    border-radius: 12px; padding: 12px 16px;
+    font-size: 12.5px; line-height: 1.9;
+  }
+  .example b { color: var(--teal-dark); }
+
+  /* جدول ابزارها */
+  table.tools { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  table.tools th {
+    background: var(--teal); color: #fff; font-size: 12.5px; font-weight: 700;
+    padding: 8px 12px; text-align: right;
+  }
+  table.tools th:first-child { border-radius: 0 12px 0 0; width: 168px; }
+  table.tools th:last-child { border-radius: 12px 0 0 0; }
+  table.tools td {
+    background: #fff; font-size: 12px; line-height: 1.6;
+    padding: 7px 12px; border-bottom: 1px solid var(--border);
+    text-align: right; vertical-align: middle;
+  }
+  table.tools tr:nth-child(even) td { background: #FAF5EC; }
+  table.tools td b { color: var(--teal-dark); }
+  .ltr-inline { direction: ltr; unicode-bidi: embed; font-weight: 700; }
+
+  /* نکتهٔ طلایی */
+  .gold {
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .gold .steps { display: flex; gap: 8px; margin-top: 10px; }
+  .gstep { flex: 1; background: var(--teal-soft); border-radius: 10px; padding: 9px 11px; font-size: 11.5px; line-height: 1.7; }
+  .gstep b { display: block; color: var(--teal-dark); font-size: 12px; margin-bottom: 2px; }
+  .gold .lead { font-size: 12.5px; line-height: 1.8; margin: 0; }
+  .gold .lead b { color: var(--teal-dark); }
+  .arrow { align-self: center; color: var(--teal); font-size: 15px; font-weight: 700; flex: 0 0 auto; }
+
+  /* قالب‌های پرامپت */
+  .tpl {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 13px;
+    padding: 10px 14px; margin-bottom: 8px;
+  }
+  .tpl .t-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .tpl .t-num {
+    background: var(--teal-soft); color: var(--teal-dark);
+    border-radius: 7px; font-size: 11px; font-weight: 700; padding: 2px 8px; flex: 0 0 auto;
+  }
+  .tpl .t-title { font-size: 13px; font-weight: 700; color: var(--teal-dark); }
+  .tpl .t-where { font-size: 10.5px; color: var(--muted); margin-right: auto; }
+  .tpl .t-body {
+    background: var(--teal-soft); border-radius: 9px;
+    padding: 7px 12px; font-size: 11.5px; line-height: 1.75;
+    border: 1px dashed #B9D8D3;
+  }
+  .blank { color: var(--teal); font-weight: 700; }
+
+  /* ترفند متن فارسی */
+  .two-col { display: flex; gap: 12px; }
+  .two-col > div { flex: 1; }
+  .mini-steps { background: #fff; border: 1.5px solid var(--border); border-radius: 13px; padding: 12px 15px; }
+  .mini-steps ol { margin: 0; padding: 0 18px 0 0; font-size: 11.5px; line-height: 1.9; }
+  .mini-steps li::marker { color: var(--teal); font-weight: 700; }
+  .redline {
+    background: #fff; border: 1.5px solid var(--border);
+    border-right: 5px solid var(--teal-dark);
+    border-radius: 13px; padding: 12px 15px;
+  }
+  .redline h3 { margin: 0 0 6px 0; font-size: 13px; color: var(--teal-dark); }
+  .redline p { margin: 0; font-size: 11.5px; line-height: 1.85; color: var(--ink); }
+
+  /* چالش ۷ روزه */
+  .challenge { background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%); border-radius: 14px; padding: 12px 18px; color: #fff; }
+  .challenge h3 { margin: 0 0 7px 0; font-size: 14.5px; }
+  .challenge table { width: 100%; border-collapse: collapse; }
+  .challenge td { font-size: 11.5px; padding: 3px 6px; color: #E2F0ED; line-height: 1.6; vertical-align: top; }
+  .challenge td:first-child { width: 74px; font-weight: 700; color: #fff; }
+
+  /* فوتر */
+  .foot {
+    position: absolute; bottom: 0; right: 0; left: 0;
+    padding: 12px 46px 16px 46px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1.5px solid var(--border);
+    font-size: 11px; color: var(--muted);
+  }
+  .foot b { color: var(--teal-dark); }
+  .foot .links { direction: ltr; text-align: left; line-height: 1.7; font-size: 10.5px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ صفحهٔ ۱ ═══════════ -->
+<div class="page">
+  <div class="inner">
+
+    <div class="hero">
+      <div class="badge-row">
+        <span class="pill">هدیهٔ تک‌راه — نسخهٔ قابل چاپ</span>
+        <span class="pill">همراه مقاله و ویدیوی «۷ ابزار رایگان»</span>
+      </div>
+      <h1>چیت‌شیت ساخت عکس با هوش مصنوعی</h1>
+      <p>همهٔ چیزهایی که برای ساختن اولین عکس‌هایت لازم داری، در دو صفحه: فرمول پرامپت، جدول ۷ ابزار رایگان بدون کارت بانکی، و قالب‌های آماده. چاپش کن، کنار کیبوردت بچسبون.</p>
+      <span class="site">takrah.top</span>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">
+        <div class="num">۱</div>
+        <h2>فرمول طلایی پرامپت — ۵ جزء</h2>
+        <span class="hint">هرچه دقیق‌تر، عکس بهتر</span>
+      </div>
+      <div class="formula">
+        <div class="chip"><b>سوژه</b><span>چه چیزی در عکس است؟</span></div>
+        <div class="chip"><b>جزئیات</b><span>رنگ، پوشش، حالت</span></div>
+        <div class="chip"><b>محیط</b><span>کجاست؟ پس‌زمینه چیست؟</span></div>
+        <div class="chip"><b>نور و رنگ</b><span>گرم، سرد، غروب، استودیو</span></div>
+        <div class="chip"><b>سبک</b><span>واقعی، فلت، مینیمال، نقاشی</span></div>
+      </div>
+      <div class="example">
+        <b>نمونهٔ کامل:</b> «یک گربهٔ نارنجی <b>(سوژه)</b> با شال گردن بافت قرمز <b>(جزئیات)</b> روی پنجرهٔ چوبی یک کافه <b>(محیط)</b>، نور گرم غروب <b>(نور)</b>، سبک عکاسی واقع‌گرایانه <b>(سبک)»</b>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">
+        <div class="num">۲</div>
+        <h2>۷ ابزار رایگان در یک نگاه</h2>
+        <span class="hint">همه با اکانت رایگان و بدون کارت بانکی</span>
+      </div>
+      <table class="tools">
+        <tr><th>ابزار</th><th>بهترین کاربرد</th></tr>
+        <tr><td><b class="ltr-inline">Bing Image Creator</b></td><td>ساده‌ترین شروع؛ خلاقیت آزاد با مدل DALL·E — برای کارهای روزمره کافی است</td></tr>
+        <tr><td><b class="ltr-inline">Gemini</b></td><td>درک پرامپت فارسی و ویرایش با گفتگو: «همین عکس ولی شب باشد»</td></tr>
+        <tr><td><b class="ltr-inline">Ideogram</b></td><td>متن انگلیسی داخل عکس را درست می‌نویسد — پوستر و تایپوگرافی</td></tr>
+        <tr><td><b class="ltr-inline">Leonardo.Ai</b></td><td>سبک‌های هنری متنوع و کنترل کیفیت — محبوب طراح‌ها</td></tr>
+        <tr><td><b class="ltr-inline">Adobe Firefly</b></td><td>خروجی تمیز و تجاری‌پسند با برچسب «ساخت با AI»</td></tr>
+        <tr><td><b class="ltr-inline">Canva Magic Media</b></td><td>تولید عکس داخل ابزار طراحی — از عکس تا پست آماده، همه‌جا یکی</td></tr>
+        <tr><td><b class="ltr-inline">ChatGPT</b></td><td>تولید تصویر همراه با مشورت؛ پرامپتت را با خودش بهتر می‌کند</td></tr>
+      </table>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">
+        <div class="num">۳</div>
+        <h2>نکتهٔ طلایی: پرامپت فارسی بده، پرامپت انگلیسی بگیر</h2>
+      </div>
+      <div class="gold">
+        <p class="lead">ابزارهای تصویر با پرامپت انگلیسی به‌طور میانگین نتیجهٔ دقیق‌تری می‌دهند. لازم نیست انگلیسی‌ات عالی باشد؛ فقط سه قدم:</p>
+        <div class="steps">
+          <div class="gstep"><b>۱. فارسی بنویس</b>ایده‌ات را با جزئیات پنج‌جزئی به فارسی برای ChatGPT بنویس.</div>
+          <div class="arrow">←</div>
+          <div class="gstep"><b>۲. تبدیل بخواه</b>بگو: «این را به یک پرامپت حرفه‌ای انگلیسی برای تولید تصویر تبدیل کن».</div>
+          <div class="arrow">←</div>
+          <div class="gstep"><b>۳. بچسبان</b>خروجی را در ابزار عکس بچسبان؛ کیفیت به‌طور محسوس بالا می‌رود.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="foot">
+    <div><b>تک‌راه</b> — مسیر تو به دنیای تکنولوژی · صفحهٔ ۱ از ۲</div>
+    <div class="links">takrah.top/article/ai-image-generation-free-tools</div>
+  </div>
+</div>
+
+<!-- ═══════════ صفحهٔ ۲ ═══════════ -->
+<div class="page">
+  <div class="inner">
+
+    <div class="sec" style="margin-top: 6px;">
+      <div class="sec-title">
+        <div class="num">۴</div>
+        <h2>۵ قالب پرامپت آماده</h2>
+        <span class="hint">کپی کن، فقط جای خالی‌ها را پر کن</span>
+      </div>
+
+      <div class="tpl">
+        <div class="t-head"><span class="t-num">قالب ۱</span><span class="t-title">پرتره و کاراکتر</span><span class="t-where">برای پروفایل و شخصیت‌سازی</span></div>
+        <div class="t-body">پرترهٔ <span class="blank">[چه کسی]</span> با <span class="blank">[پوشش و رنگ]</span>، حالت چهرهٔ <span class="blank">[آرام / خندان / جدی]</span>، پس‌زمینهٔ <span class="blank">[مکان]</span>، نور <span class="blank">[گرم / سرد]</span>، سبک عکاسی واقع‌گرایانه</div>
+      </div>
+
+      <div class="tpl">
+        <div class="t-head"><span class="t-num">قالب ۲</span><span class="t-title">پس‌زمینهٔ پست و استوری</span><span class="t-where">جای نوشته را خالی نگه دار</span></div>
+        <div class="t-body">پس‌زمینهٔ مینیمال <span class="blank">[رنگ غالب]</span> با <span class="blank">[چند شیء ساده]</span>، فضای خالی در بالای تصویر برای متن، سبک فلت و مدرن</div>
+      </div>
+
+      <div class="tpl">
+        <div class="t-head"><span class="t-num">قالب ۳</span><span class="t-title">کاور مقاله و وبلاگ</span><span class="t-where">مثل کاور مقاله‌های تک‌راه</span></div>
+        <div class="t-body">تصویر کاور دربارهٔ <span class="blank">[موضوع]</span>، ترکیب ساده و مدرن، رنگ‌های <span class="blank">[آبی و فیروزه‌ای و...]</span>، بدون هیچ متن و حروفی در تصویر</div>
+      </div>
+
+      <div class="tpl">
+        <div class="t-head"><span class="t-num">قالب ۴</span><span class="t-title">عکس محصول برای فروش آنلاین</span><span class="t-where">جای عکس استودیویی</span></div>
+        <div class="t-body"><span class="blank">[محصول]</span> روی <span class="blank">[سطح: چوب / سنگ / پارچه]</span>، نور استودیویی نرم، پس‌زمینهٔ محو <span class="blank">[رنگ]</span>، عکس تبلیغاتی حرفه‌ای</div>
+      </div>
+
+      <div class="tpl">
+        <div class="t-head"><span class="t-num">قالب ۵</span><span class="t-title">پوستر با متن انگلیسی</span><span class="t-where">فقط در Ideogram امتحان کن</span></div>
+        <div class="t-body">پوستر دربارهٔ <span class="blank">[موضوع]</span> با متن انگلیسی <span class="blank">["YOUR TEXT"]</span> در بالای تصویر، سبک مدرن، رنگ‌های <span class="blank">[پالت رنگی]</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">
+        <div class="num">۵</div>
+        <h2>متن فارسی روی عکس + خط قرمز</h2>
+      </div>
+      <div class="two-col">
+        <div class="mini-steps">
+          <h3 style="margin:0 0 6px 0; font-size:13px; color:var(--teal-dark);">متن فارسی را این‌طوری اضافه کن</h3>
+          <ol>
+            <li>عکس را بدون متن تولید کن و جای خالی بگذار.</li>
+            <li>عکس را در Canva یا ویرایشگر گوشی باز کن.</li>
+            <li>متن فارسی را خودت تایپ کن — تمیز و خوانا می‌ماند.</li>
+          </ol>
+        </div>
+        <div class="redline">
+          <h3>خط قرمز</h3>
+          <p>از این ابزارها برای ساخت تصویر آدم‌های واقعی، برندها و لوگوهای دیگران یا هر چیزی که فریب‌دهنده باشد استفاده نکن. تولید تصویر ابزار خلاقیت است، نه جعل.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">
+        <div class="num">۶</div>
+        <h2>چالش ۷ روزه — روزی یک عکس</h2>
+        <span class="hint">بعد از یک هفته، هم دستت راه می‌افتد هم سبک خودت را پیدا می‌کنی</span>
+      </div>
+      <div class="challenge">
+        <table>
+          <tr><td>روز ۱</td><td>با Bing Image Creator شروع کن؛ قالب ۱ را امتحان کن.</td></tr>
+          <tr><td>روز ۲</td><td>همان سوژه را با Gemini بساز و با گفتگو ویرایشش کن.</td></tr>
+          <tr><td>روز ۳</td><td>نکتهٔ طلایی را اجرا کن: پرامپت فارسی ← انگلیسی ← عکس.</td></tr>
+          <tr><td>روز ۴</td><td>قالب ۲: یک پس‌زمینهٔ پست بساز و در Canva متن بگذار.</td></tr>
+          <tr><td>روز ۵</td><td>قالب ۴: عکس یک محصول واقعی اطرافت را بساز.</td></tr>
+          <tr><td>روز ۶</td><td>با Leonardo یا Firefly یک خروجی حرفه‌ای بگیر.</td></tr>
+          <tr><td>روز ۷</td><td>قالب ۵ را در Ideogram امتحان کن و بهترین عکس‌هایت مقایسه کن.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div style="background: var(--teal-soft); border-radius: 12px; padding: 10px 16px; font-size: 11.5px; line-height: 1.85;">
+        <b style="color:var(--teal-dark);">قدم بعدی:</b> تجربه‌ات با هرکدام از این ابزارها خوب یا بد بود، برایمان در کانال تلگرام تک‌راه بنویس تا تجربهٔ بقیه هم کامل‌تر شود. هدیه‌های بعدی را هم از کتابخانهٔ دانلود سایت بگیر.
+      </div>
+    </div>
+
+  </div>
+  <div class="foot">
+    <div><b>تک‌راه</b> — takrah.top/student/download · @takrahTop · صفحهٔ ۲ از ۲</div>
+    <div class="links">takrah.top/article/ai-image-generation-free-tools</div>
+  </div>
+</div>
+
+</body>
+</html>
